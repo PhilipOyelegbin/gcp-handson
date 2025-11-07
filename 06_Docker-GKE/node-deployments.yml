@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: node-deployment
+  labels:
+    app: node-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: node-app
+  template:
+    metadata:
+      labels:
+        app: node-app
+    spec:
+      containers:
+        - name: synergy
+          image: europe-west1-docker.pkg.dev/qwiklabs-gcp-01-5bb887ed52bc/synergy/synergy:1
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: production
